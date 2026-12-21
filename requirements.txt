@@ -1,0 +1,4 @@
+onnxruntime
+numpy
+websockets
+fast-simplification  # only for tools/gen_model.py

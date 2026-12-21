@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="empty">
+    <!-- 2 ms step (500 Hz, matches the PD loop). Earth gravity, flat mu=1 ground. -->
+    <physics name="2ms" type="dart">
+      <max_step_size>0.002</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.81</gravity>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench"/>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact"/>
+    <scene><ambient>0.6 0.6 0.6 1</ambient><background>0.8 0.85 0.9 1</background><shadows>false</shadows></scene>
+    <light name="sun" type="directional">
+      <cast_shadows>false</cast_shadows><direction>-0.4 0.3 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+    </light>
+    <model name="ground"><static>true</static><link name="link">
+      <collision name="c"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface></collision>
+      <visual name="v"><geometry><plane><normal>0 0 1</normal><size>100 100</size></plane></geometry>
+        <material><ambient>0.35 0.4 0.35 1</ambient><diffuse>0.35 0.4 0.35 1</diffuse></material></visual>
+    </link></model>
+    <!-- "crane": holds the robot until the controllers are up, then /tron2/release -->
+    <model name="hanger"><static>true</static><pose>0 0 2 0 0 0</pose>
+      <link name="hook"/>
+      <plugin filename="gz-sim-detachable-joint-system" name="gz::sim::systems::DetachableJoint">
+        <parent_link>hook</parent_link><child_model>tron2</child_model><child_link>base_Link</child_link>
+        <detach_topic>/tron2/release</detach_topic>
+      </plugin>
+    </model>
+    <model name="camera"><static>true</static><pose>1.85 -2.6 0.95 0 0.17 2.0035</pose><link name="link">
+      <sensor name="cam" type="camera"><topic>/tron2/camera</topic><update_rate>10</update_rate>
+        <camera><horizontal_fov>0.8</horizontal_fov><image><width>800</width><height>600</height></image></camera>
+      </sensor></link></model>
+  </world>
+</sdf>

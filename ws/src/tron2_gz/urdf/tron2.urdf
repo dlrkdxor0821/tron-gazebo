@@ -1,0 +1,528 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="tron2">
+  <link name="base_Link">
+    <inertial>
+      <origin xyz="0.00385 -0.00011 0.11254" rpy="0.0 0.0 0.0" />
+      <mass value="12.57" />
+      <inertia ixx="0.11473868" ixy="-1.726e-05" ixz="0.00717502" iyy="0.13581253" iyz="8.123e-05" izz="0.10540873" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/base_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="base_Link_box">
+      <origin xyz="0.00927 0.00020 0.12198" rpy="0 0 0" />
+      <geometry>
+        <box size="0.30572 0.21857 0.28063" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="base_imu">
+    <inertial>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+      <mass value="0.01" />
+      <inertia ixx="1e-06" ixy="0.0" ixz="0.0" iyy="1e-06" iyz="0.0" izz="1e-06" />
+    </inertial>
+  </link>
+  <joint name="base_imu_Joint" type="fixed">
+    <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="base_imu" />
+  </joint>
+  <link name="proximal_pitch_L_Link">
+    <inertial>
+      <origin xyz="-0.00547 0.07014 -0.00611" rpy="0.0 0.0 0.0" />
+      <mass value="2.21" />
+      <inertia ixx="0.08443863" ixy="-0.00000459" ixz="0.00001764" iyy="0.16423727" iyz="-0.00705104" izz="0.08417039" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_pitch_L_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_pitch_L_Link_box">
+      <origin xyz="0.00082 0.06379 -0.00557" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07204 0.09516 0.08049" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_pitch_L_Joint" type="revolute">
+    <origin xyz="-0.00044 0.09178 0.05474" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="proximal_pitch_L_Link" />
+    <axis xyz="0.0 0.9961947268929313 -0.0871554135479712" />
+    <limit lower="-3.141592653589793" upper="2.600540585471551" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_roll_L_Link">
+    <inertial>
+      <origin xyz="0.03124 0.00035 -0.08414" rpy="0.0 0.0 0.0" />
+      <mass value="1.74" />
+      <inertia ixx="0.16654689" ixy="-0.00000585" ixz="0.00001658" iyy="0.08605517" iyz="-0.00002946" izz="0.08365249" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_roll_L_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_roll_L_Link_box">
+      <origin xyz="0.03234 0.00083 -0.05154" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08374 0.07267 0.13373" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_roll_L_Joint" type="revolute">
+    <origin xyz="-0.032 0.0758 -0.00663" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_pitch_L_Link" />
+    <child link="proximal_roll_L_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-0.2617993877991494" upper="3.1939524787897455" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_yaw_L_Link">
+    <inertial>
+      <origin xyz="-0.00254 0.00155 -0.10742" rpy="0.0 0.0 0.0" />
+      <mass value="1.65" />
+      <inertia ixx="0.02947082" ixy="-0.00000346" ixz="0.00016500" iyy="0.02878173" iyz="0.00005110" izz="0.05770425" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_yaw_L_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_yaw_L_Link_box">
+      <origin xyz="0.00393 -0.00085 -0.12653" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08878 0.08403 0.20938" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_yaw_L_Joint" type="revolute">
+    <origin xyz="0.032 0.0 -0.1374" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_roll_L_Link" />
+    <child link="proximal_yaw_L_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-3.6651914291880923" upper="1.4835298641951802" effort="40.0" velocity="22.52" />
+  </joint>
+  <link name="knee_L_Link">
+    <inertial>
+      <origin xyz="-0.00204 -0.02449 -0.12995" rpy="0.0 0.0 0.0" />
+      <mass value="4.66" />
+      <inertia ixx="0.19109238" ixy="0.00000653" ixz="-0.00100030" iyy="0.27464391" iyz="0.00111300" izz="0.08672243" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/knee_L_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="knee_L">
+      <origin xyz="0 -0.032 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.071" length="0.055" />
+      </geometry>
+    </collision>
+    <collision name="shank_L">
+      <origin xyz="0.00000 -0.03200 -0.19000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06000 0.05000 0.22000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knee_L_Joint" type="revolute">
+    <origin xyz="0.004 0.032 -0.2126" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_yaw_L_Link" />
+    <child link="knee_L_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.6179938779914944" upper="0.2617993877991494" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="wheel_L_Link">
+    <inertial>
+      <origin xyz="0.00048 0.00484 0.0003" rpy="0.0 0.0 0.0" />
+      <mass value="0.91" />
+      <inertia ixx="0.00256223" ixy="7.6e-07" ixz="-2.292e-05" iyy="0.00490844" iyz="4.2e-07" izz="0.00259234" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/wheel_L_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="wheel_L">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0.003 0" />
+      <geometry>
+        <cylinder length="0.045" radius="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_L_Joint" type="revolute">
+    <origin xyz="-0.004 0.013 -0.35" rpy="0.0 0.0 0.0" />
+    <parent link="knee_L_Link" />
+    <child link="wheel_L_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-1745329.2519943295" upper="1745329.2519943295" effort="20.0" velocity="41.89" />
+  </joint>
+  <link name="proximal_pitch_R_Link">
+    <inertial>
+      <origin xyz="-0.00547 -0.07014 -0.00611" rpy="-0.0 0.0 -0.0" />
+      <mass value="2.21" />
+      <inertia ixx="0.08443863" ixy="0.00000459" ixz="0.00001764" iyy="0.16423727" iyz="0.00705104" izz="0.08417039" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_pitch_R_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_pitch_R_Link_box">
+      <origin xyz="0.00155 -0.06367 -0.00653" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07108 0.09533 0.07990" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_pitch_R_Joint" type="revolute">
+    <origin xyz="-0.00044 -0.09178 0.05474" rpy="0.0 0.0 0.0" />
+    <parent link="base_Link" />
+    <child link="proximal_pitch_R_Link" />
+    <axis xyz="0.0 0.9961947268929313 0.0871554135479712" />
+    <limit lower="-3.141592653589793" upper="2.600540585471551" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_roll_R_Link">
+    <inertial>
+      <origin xyz="0.03124 -0.00035 -0.08414" rpy="0.0 0.0 0.0" />
+      <mass value="1.74" />
+      <inertia ixx="0.16654689" ixy="0.00000585" ixz="0.00001658" iyy="0.08605517" iyz="0.00002946" izz="0.08365249" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_roll_R_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_roll_R_Link_box">
+      <origin xyz="0.02962 0.00088 -0.05264" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08052 0.07319 0.13155" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_roll_R_Joint" type="revolute">
+    <origin xyz="-0.032 -0.0758 -0.00663" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_pitch_R_Link" />
+    <child link="proximal_roll_R_Link" />
+    <axis xyz="1.0 0.0 0.0" />
+    <limit lower="-3.1939524787897455" upper="0.2617993877991494" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="proximal_yaw_R_Link">
+    <inertial>
+      <origin xyz="-0.00254 -0.00155 -0.10742" rpy="-0.0 0.0 -0.0" />
+      <mass value="1.65" />
+      <inertia ixx="0.02947082" ixy="0.00000346" ixz="0.00016500" iyy="0.02878173" iyz="-0.00005110" izz="0.05770425" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/proximal_yaw_R_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="proximal_yaw_R_Link_box">
+      <origin xyz="0.00464 -0.00009 -0.12597" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08815 0.08292 0.20884" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="proximal_yaw_R_Joint" type="revolute">
+    <origin xyz="0.032 -0.0 -0.1374" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_roll_R_Link" />
+    <child link="proximal_yaw_R_Link" />
+    <axis xyz="0.0 0.0 1.0" />
+    <limit lower="-1.4835298641951802" upper="3.6651914291880923" effort="40.0" velocity="22.52" />
+  </joint>
+  <link name="knee_R_Link">
+    <inertial>
+      <origin xyz="-0.00204 0.02449 -0.12995" rpy="-0.0 0.0 -0.0" />
+      <mass value="4.66" />
+      <inertia ixx="0.19109238" ixy="-0.00000653" ixz="-0.00100030" iyy="0.27464391" iyz="-0.00111300" izz="0.08672243" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/knee_R_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="knee_R">
+      <origin xyz="0 0.032 0" rpy="1.5707963 0 0" />
+      <geometry>
+        <cylinder radius="0.071" length="0.055" />
+      </geometry>
+    </collision>
+    <collision name="shank_R">
+      <origin xyz="0.00000 0.03200 -0.19000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06000 0.05000 0.22000" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="knee_R_Joint" type="revolute">
+    <origin xyz="0.004 -0.032 -0.2126" rpy="0.0 0.0 0.0" />
+    <parent link="proximal_yaw_R_Link" />
+    <child link="knee_R_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-2.6179938779914944" upper="0.2617993877991494" effort="140.0" velocity="18.3" />
+  </joint>
+  <link name="wheel_R_Link">
+    <inertial>
+      <origin xyz="0.00048 -0.00484 0.0003" rpy="-0.0 0.0 -0.0" />
+      <mass value="0.91" />
+      <inertia ixx="0.00256223" ixy="-7.6e-07" ixz="-2.292e-05" iyy="0.00490844" iyz="-4.2e-07" izz="0.00259234" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="package://tron2_gz/meshes/wheel_R_Link.STL" />
+      </geometry>
+      <material name="grey">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision name="wheel_R">
+      <origin rpy="1.5707963267948966 0 0" xyz="0 -0.003 0" />
+      <geometry>
+        <cylinder length="0.045" radius="0.1" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_R_Joint" type="revolute">
+    <origin xyz="-0.004 -0.013 -0.35" rpy="0.0 0.0 0.0" />
+    <parent link="knee_R_Link" />
+    <child link="wheel_R_Link" />
+    <axis xyz="0.0 1.0 0.0" />
+    <limit lower="-1745329.2519943295" upper="1745329.2519943295" effort="20.0" velocity="41.89" />
+  </joint>
+  <link name="d435_Link">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-07" ixy="0.0" ixz="0.0" iyy="1e-07" iyz="0.0" izz="1e-07" />
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.005 0.005 0.005" />
+      </geometry>
+    </visual>
+  </link>
+  <joint name="d435_Joint" type="fixed">
+    <origin xyz="0.0968 0.01759 -0.00409" rpy="0 2.7227 0" />
+    <parent link="base_Link" />
+    <child link="d435_Link" />
+  </joint>
+  <link name="d435_optical_frame">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="1e-07" ixy="0.0" ixz="0.0" iyy="1e-07" iyz="0.0" izz="1e-07" />
+    </inertial>
+  </link>
+  <joint name="d435_optical_Joint" type="fixed">
+    <origin rpy="-1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0" />
+    <parent link="d435_Link" />
+    <child link="d435_optical_frame" />
+  </joint>
+  <ros2_control name="tron2_gz" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="proximal_pitch_L_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="proximal_roll_L_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="proximal_yaw_L_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="knee_L_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wheel_L_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="proximal_pitch_R_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="proximal_roll_R_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="proximal_yaw_R_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="knee_R_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wheel_R_Joint">
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <link name="lidar_link">
+    <inertial>
+      <mass value="0.01" />
+      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6" />
+    </inertial>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_Link" />
+    <child link="lidar_link" />
+    <origin xyz="0 0 0.30" rpy="0 0 0" />
+  </joint>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find tron2_gz)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <dimensions>3</dimensions>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/tron2/odom</odom_topic>
+    </plugin>
+  </gazebo>
+  <gazebo reference="base_Link">
+    <sensor name="imu" type="imu">
+      <always_on>true</always_on>
+      <update_rate>200</update_rate>
+      <topic>/tron2/imu</topic>
+    </sensor>
+  </gazebo>
+  <gazebo reference="knee_L_Link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <sensor name="knee_contact_L" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <contact>
+        <collision>knee_L_Link_fixed_joint_lump__knee_L_collision</collision>
+        <topic>/tron2/knee_L</topic>
+      </contact>
+    </sensor>
+  </gazebo>
+  <gazebo reference="wheel_L_Link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <sensor name="contact_L" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <contact>
+        <collision>wheel_L_Link_fixed_joint_lump__wheel_L_collision</collision>
+        <topic>/tron2/contact_L</topic>
+      </contact>
+    </sensor>
+  </gazebo>
+  <gazebo reference="knee_R_Link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <sensor name="knee_contact_R" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <contact>
+        <collision>knee_R_Link_fixed_joint_lump__knee_R_collision</collision>
+        <topic>/tron2/knee_R</topic>
+      </contact>
+    </sensor>
+  </gazebo>
+  <gazebo reference="wheel_R_Link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+    <sensor name="contact_R" type="contact">
+      <always_on>true</always_on>
+      <update_rate>50</update_rate>
+      <contact>
+        <collision>wheel_R_Link_fixed_joint_lump__wheel_R_collision</collision>
+        <topic>/tron2/contact_R</topic>
+      </contact>
+    </sensor>
+  </gazebo>
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <topic>/tron2/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.3</min>
+          <max>12</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+</robot>

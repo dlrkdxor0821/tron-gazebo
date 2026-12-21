@@ -1,0 +1,112 @@
+[
+ {
+  "step": "0_stand",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 3.08,
+  "xy": [
+   -0.093,
+   0.011
+  ]
+ },
+ {
+  "step": "1_sit",
+  "ok": true,
+  "posture": "KNEELING",
+  "height": 0.229,
+  "max_tilt": 3.94,
+  "xy": [
+   -0.046,
+   -0.003
+  ]
+ },
+ {
+  "step": "1_rise",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 4.91,
+  "xy": [
+   -0.216,
+   0.023
+  ]
+ },
+ {
+  "step": "2_sit",
+  "ok": true,
+  "posture": "KNEELING",
+  "height": 0.229,
+  "max_tilt": 3.97,
+  "xy": [
+   -0.182,
+   0.01
+  ]
+ },
+ {
+  "step": "2_rise",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 4.91,
+  "xy": [
+   -0.349,
+   0.05
+  ]
+ },
+ {
+  "step": "3_sit",
+  "ok": true,
+  "posture": "KNEELING",
+  "height": 0.229,
+  "max_tilt": 3.91,
+  "xy": [
+   -0.319,
+   0.037
+  ]
+ },
+ {
+  "step": "3_rise",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 4.9,
+  "xy": [
+   -0.492,
+   0.092
+  ]
+ },
+ {
+  "step": "walk_stop",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 3.56,
+  "xy": [
+   0.528,
+   -0.439
+  ]
+ },
+ {
+  "step": "final_sit",
+  "ok": true,
+  "posture": "KNEELING",
+  "height": 0.23,
+  "max_tilt": 4.01,
+  "xy": [
+   0.52,
+   -0.436
+  ]
+ },
+ {
+  "step": "final_stand",
+  "ok": true,
+  "posture": "STANDING",
+  "height": 0.732,
+  "max_tilt": 4.92,
+  "xy": [
+   0.365,
+   -0.287
+  ]
+ }
+]

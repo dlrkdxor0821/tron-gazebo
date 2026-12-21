@@ -1,0 +1,8 @@
+.venv/
+.nvidia-*/
+ws/build/
+ws/install/
+ws/log/
+__pycache__/
+*.ppm
+*.log

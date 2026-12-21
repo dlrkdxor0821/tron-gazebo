@@ -1,0 +1,40 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 500   # PD loop, same as LimX hw loop
+    use_sim_time: true
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    pd:
+      type: pid_controller/PidController
+
+joint_state_broadcaster:
+  ros__parameters:
+    update_rate: 200   # balancer tick; the policy runs every 4th
+
+# effort = p*(q_ref - q) + d*(0 - qdot); gains from LimX WF_TRON2A params.yaml (wheels: velocity, d only)
+pd:
+  ros__parameters:
+    command_interface: effort
+    reference_and_state_interfaces: [position, velocity]
+    dof_names:
+      - proximal_pitch_L_Joint
+      - proximal_roll_L_Joint
+      - proximal_yaw_L_Joint
+      - knee_L_Joint
+      - wheel_L_Joint
+      - proximal_pitch_R_Joint
+      - proximal_roll_R_Joint
+      - proximal_yaw_R_Joint
+      - knee_R_Joint
+      - wheel_R_Joint
+    gains:
+      proximal_pitch_L_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      proximal_roll_L_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      proximal_yaw_L_Joint: {p: 53.22, i: 0.0, d: 3.39, u_clamp_max: 40.0, u_clamp_min: -40.0}
+      knee_L_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      wheel_L_Joint: {p: 0.0, i: 0.0, d: 0.6, u_clamp_max: 20.0, u_clamp_min: -20.0}
+      proximal_pitch_R_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      proximal_roll_R_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      proximal_yaw_R_Joint: {p: 53.22, i: 0.0, d: 3.39, u_clamp_max: 40.0, u_clamp_min: -40.0}
+      knee_R_Joint: {p: 159.67, i: 0.0, d: 10.16, u_clamp_max: 140.0, u_clamp_min: -140.0}
+      wheel_R_Joint: {p: 0.0, i: 0.0, d: 0.6, u_clamp_max: 20.0, u_clamp_min: -20.0}

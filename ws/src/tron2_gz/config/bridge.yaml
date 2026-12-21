@@ -1,0 +1,12 @@
+- {ros_topic_name: /clock, gz_topic_name: /clock, ros_type_name: rosgraph_msgs/msg/Clock, gz_type_name: gz.msgs.Clock, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/imu, gz_topic_name: /tron2/imu, ros_type_name: sensor_msgs/msg/Imu, gz_type_name: gz.msgs.IMU, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/odom, gz_topic_name: /tron2/odom, ros_type_name: nav_msgs/msg/Odometry, gz_type_name: gz.msgs.Odometry, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/contact_L, gz_topic_name: /tron2/contact_L, ros_type_name: ros_gz_interfaces/msg/Contacts, gz_type_name: gz.msgs.Contacts, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/contact_R, gz_topic_name: /tron2/contact_R, ros_type_name: ros_gz_interfaces/msg/Contacts, gz_type_name: gz.msgs.Contacts, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/camera, gz_topic_name: /tron2/camera, ros_type_name: sensor_msgs/msg/Image, gz_type_name: gz.msgs.Image, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/release, gz_topic_name: /tron2/release, ros_type_name: std_msgs/msg/Empty, gz_type_name: gz.msgs.Empty, direction: ROS_TO_GZ}
+- {ros_topic_name: /tron2/knee_L, gz_topic_name: /tron2/knee_L, ros_type_name: ros_gz_interfaces/msg/Contacts, gz_type_name: gz.msgs.Contacts, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/knee_R, gz_topic_name: /tron2/knee_R, ros_type_name: ros_gz_interfaces/msg/Contacts, gz_type_name: gz.msgs.Contacts, direction: GZ_TO_ROS}
+- {ros_topic_name: /tron2/wrench, gz_topic_name: /world/empty/wrench/persistent, ros_type_name: ros_gz_interfaces/msg/EntityWrench, gz_type_name: gz.msgs.EntityWrench, direction: ROS_TO_GZ}
+- {ros_topic_name: /tron2/wrench_clear, gz_topic_name: /world/empty/wrench/clear, ros_type_name: ros_gz_interfaces/msg/Entity, gz_type_name: gz.msgs.Entity, direction: ROS_TO_GZ}
+- {ros_topic_name: /tron2/scan, gz_topic_name: /tron2/scan, ros_type_name: sensor_msgs/msg/LaserScan, gz_type_name: gz.msgs.LaserScan, direction: GZ_TO_ROS}
